@@ -11,7 +11,7 @@ Site estático (HTML + CSS + JS puro, sem build), pensado para ser servido diret
 ├── assets/
 │   ├── css/styles.css    # design system + layout
 │   ├── js/main.js        # nav, galeria, lightbox, reveal, contadores
-│   └── img/              # favicon + prints reais do GPS Vista
+│   └── img/              # favicon, logo e prints do GPS Flow (dados de exemplo)
 ├── deploy/
 │   ├── portfolio.nginx.conf   # server block de exemplo
 │   └── DEPLOY.md              # passo a passo do deploy na VPS
@@ -34,7 +34,7 @@ Veja [`deploy/DEPLOY.md`](deploy/DEPLOY.md).
 
 ## Conteúdo
 
-Portfólio com trabalhos reais entregues para **Grupo GPS**, **ISA CTEEP**, **Edibra**,
+Portfólio com trabalhos reais entregues para **Grupo GPS** (GPS Flow e Conecta Jurídico), **ISA CTEEP**, **Edibra**,
 **Equatorial/Proguarda** e **JI Ferreira Imóveis**, além de projetos de game dev (Unity/Roblox).
 Nenhum dado sensível (CPF, credenciais, dados pessoais de terceiros) é exibido.
 

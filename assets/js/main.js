@@ -118,7 +118,7 @@
   };
   var svg = function (name, w) { return '<svg width="' + (w || 22) + '" height="' + (w || 22) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (IC[name] || '') + '</svg>'; };
 
-  var SHOTS = ['assets/img/gpsvista-home.png','assets/img/gpsvista-torre.png','assets/img/gpsvista-cmo.png','assets/img/gpsvista-implantacoes.png','assets/img/gpsvista-fluxo.png'];
+  var SHOTS = ['assets/img/gpsflow-home.png','assets/img/gpsflow-torre-controle.png','assets/img/gpsflow-qualidade.png','assets/img/gpsflow-financeiro.png','assets/img/gpsflow-controle-ordens.png'];
 
   /* ---------- categorias ---------- */
   var CATS = [
@@ -132,22 +132,24 @@
   /* ---------- projetos ---------- */
   var P = [
     {
-      id:'gpsvista', cat:'web', title:'GPS Vista — Gestão à Vista', company:'Grupo GPS',
+      id:'gpsflow', cat:'web', title:'GPS Flow', company:'Grupo GPS',
       tag:'★ Projeto principal', tagRed:true, year:'2025–2026', metric:'Em produção · nacional',
       cover:{ type:'shots', shots:SHOTS },
       sub:['Sistemas Web','Grupo GPS','Produção nacional'],
-      tagline:'O sistema operacional de uma das maiores empresas de facilities do Brasil — usado hoje pelas regionais do país inteiro.',
-      problem:'A operação vivia em papel, planilhas e grupos de WhatsApp: livro de ocorrências manual, rondas sem evidência, indicadores montados à mão no fim do mês. Cada regional fazia do seu jeito e o corporativo não enxergava nada em tempo real.',
-      solution:'Um único sistema web com permissão por página e por papel, digitalizando fluxo a fluxo. Começou em uma regional; deu resultado e o corporativo adotou como padrão nacional. Essa virada guiou a decisão de arquitetura mais importante: roteamento multi-banco — cada regional com seu próprio PostgreSQL, escolhido em runtime pelo Django.',
-      result:'Mais de 40 módulos em produção: Torre de Controle (livro de ocorrências com auditoria por hash encadeado), Livro Ata com QR Code + WhatsApp, avaliação psicossocial NR-01 (para a ISA CTEEP), gestão da qualidade, CMO de efetivo e o módulo de manutenção da Edibra. Roda como app no celular do supervisor em campo (PWA).',
+      tagline:'A plataforma de gestão de uma das maiores empresas de facilities do Brasil — usada hoje pelas regionais do país inteiro.',
+      problem:'A operação vivia em papel, planilhas e grupos de WhatsApp: livro de ocorrências manual, rondas sem evidência, afastamentos do INSS controlados em planilha, fichas de EPI em papel e indicadores montados à mão no fim do mês. Cada regional fazia do seu jeito e o corporativo não enxergava nada em tempo real.',
+      solution:'Um único sistema web com permissão por página e por papel, digitalizando fluxo a fluxo. Começou em uma regional; deu resultado e o corporativo adotou como padrão nacional. Essa virada guiou a decisão de arquitetura mais importante: um roteador de banco próprio no Django, que separa um banco compartilhado e os bancos das regionais — um único código atende 14 bancos PostgreSQL. Cada entrega passa por staging, deploy via GitHub com plano de rollback e relatório técnico em PDF.',
+      result:'230+ telas, 230+ migrations e 4.000+ testes automatizados em produção. Entre os módulos: Torre de Controle e Livro Ata com QR Code + WhatsApp, gestão de afastamentos do INSS (14 mil+ benefícios), SST (PGR, PCMSO, treinamentos NR, avaliação psicossocial NR-01), ficha de EPI com assinatura no celular, atendimento digital estilo totem com voz, simulador de escalas, manutenção (PCM), contratos e faturamento. Roda como app no celular do supervisor em campo (PWA).',
       feats:[
-        {i:'db',t:'Multi-banco por regional',d:'router customizado, aliases em runtime, réplica read-only p/ relatórios'},
-        {i:'shield',t:'Auditoria imutável',d:'registros do livro encadeados por hash'},
-        {i:'doc',t:'Geração de documentos',d:'Word (NR-01), PDF, planilhas e QR gerados automaticamente'},
-        {i:'lock',t:'Migração de senhas legadas',d:'base MD5 antiga → Argon2 no 1º login'}
+        {i:'db',t:'Multi-banco por regional',d:'roteador próprio no Django: 1 código, 14 bancos PostgreSQL'},
+        {i:'robot',t:'IA em produção',d:'triagem de chamados, auditoria de dimensionamento, OCR + LLM em certificados de NR'},
+        {i:'shield',t:'Auditoria e LGPD',d:'livro com hash encadeado; dados pessoais mascarados antes de ir à IA'},
+        {i:'wifi',t:'WhatsApp que se conserta',d:'Evolution API em Docker com vigia que reconecta sozinho'},
+        {i:'doc',t:'Documentos automáticos',d:'PGR, certificados, termos e relatórios gerados em PDF e Word'},
+        {i:'lock',t:'Segurança',d:'bloqueio de força bruta, antifraude por hash de imagem, senhas legadas → Argon2'}
       ],
-      stack:['Python 3.12','Django 5.2','PostgreSQL','Redis','Docker','Nginx','Pandas','Ollama'],
-      liveDemo:{ url:'assets/demos/gpsflow/home.html', name:'GPS Flow', note:'O frontend real do sistema (versão atual, já rebatizada para FLOW), rodando com dados de exemplo. Navegue pelo menu lateral e pelas abas — é a interface de verdade.' },
+      stack:['Python 3.12','Django','PostgreSQL','Redis','Docker','Nginx','uWSGI','LLMs (OpenAI, Gemini, Ollama)','OCR','ONNX'],
+      liveDemo:{ url:'assets/demos/gpsflow/home.html', name:'GPS Flow', note:'O front-end real do GPS Flow rodando com dados de exemplo. Navegue pelo menu lateral e pelas abas — é a interface de verdade.' },
       tour:[
         {i:'window',t:'Home',d:'Painel inicial: atalhos para os módulos e monitoramento dos sistemas integrados.',p:'assets/demos/gpsflow/home.html'},
         {i:'wifi',t:'Torre de Controle',d:'Livro de ocorrências digital com trilha de auditoria (hash encadeado), planos de ação, aprovações e compras.',p:'assets/demos/gpsflow/torre-controle.html'},
@@ -259,20 +261,62 @@
     },
     {
       id:'imoveis', cat:'auto', title:'Automação de Documentos', company:'JI Ferreira Imóveis',
-      tag:'App desktop', year:'2025', metric:'Em produção · imobiliária SP',
+      tag:'Desktop → Web', year:'2025–2026', metric:'Em produção · imobiliária SP',
       cover:{ type:'shots', shots:['assets/img/ji-contrato.png','assets/img/ji-historico.png'] },
       sub:['Automação','JI Ferreira Imóveis','Documentos'],
       tagline:'Contratos da imobiliária gerados sozinhos, padronizados e prontos pra assinar — direto de um app no computador.',
       problem:'Uma imobiliária gera dezenas de contratos por semana — sempre os mesmos modelos, preenchidos à mão, sujeitos a erro de digitação e retrabalho. E quando precisa rever ou reemitir um contrato antigo, é caçar arquivo.',
       solution:'Um app Windows (.exe) em que se escolhe o modelo, preenche locador, locatário e imóvel, e o contrato monta ao vivo ao lado do formulário, página a página. Um clique gera o PDF final. Cada contrato fica guardado num histórico, de onde dá pra recarregar tudo no formulário, baixar o PDF de novo ou conferir os dados.',
-      result:'Em produção na imobiliária: um padrão só pra todos os contratos, menos erro de digitação e um histórico de tudo que já foi gerado. Dados sensíveis (CPF e afins) ficam num banco local, junto do app.',
+      result:'Em produção na imobiliária: um padrão só pra todos os contratos (9 combinações, 30+ cláusulas cada), menos erro de digitação e um histórico de tudo que já foi gerado. Quando o código-fonte do app se perdeu, reconstruí tudo a partir só do executável, lendo o bytecode Python à mão (marshal/dis), e depois levei o sistema para a web, dentro do meu Portal de Automações.',
       feats:[
         {i:'doc',t:'9 tipos de contrato',d:'modelos de locação escolhidos num seletor'},
         {i:'window',t:'Preview ao vivo',d:'o contrato monta ao lado do formulário, página a página'},
         {i:'db',t:'Histórico de contratos',d:'recarregar no formulário, baixar o PDF ou excluir'},
         {i:'lock',t:'Dados sensíveis locais',d:'banco SQLite local, junto do app'}
       ],
-      stack:['Python','ReportLab (PDF)','SQLite','PyInstaller (.exe)'],
+      stack:['Python','PyQt6','ReportLab (PDF)','SQLite','Engenharia reversa (bytecode)','Web'],
+      links:[]
+    },
+    {
+      id:'doces', cat:'web', title:'Sistema da Doceria', company:'Doceria (cliente)',
+      tag:'Vendas + IA', year:'2026', metric:'Em produção · celular',
+      cover:{ type:'designed', kind:'discord', icon:'cart', inner:
+        '<div class="cvi"><div class="cvi__bar"><i></i><i></i><i></i><span>doceria · cardápio do dia</span></div>'+
+        '<div class="cvi__body"><b>Cardápio do dia</b><br>estoque · conta mensal · PIX<br><span style="color:#1a9d63">✓ lançado na conta do mês</span></div></div>' },
+      sub:['Sistemas Web','Pequeno negócio','WhatsApp + IA'],
+      tagline:'Cardápio do dia, conta mensal por cliente, estoque e lucro real — tudo pelo celular.',
+      problem:'A confeiteira vendia doces no trabalho anotando no papel quem pegou o quê, cobrando no fim do mês de cabeça e sem saber quanto realmente sobrava de lucro.',
+      solution:'Um sistema web mobile-first: o cliente cria a conta, vê o cardápio do dia com fotos e pede para buscar ou receber no setor. A dona lança vendas no nome de qualquer pessoa, controla estoque e vê custo, margem e lucro líquido do mês. Cobranças e avisos saem pelo WhatsApp (Evolution API), e uma IA aponta o que mais vende e o que pode melhorar.',
+      result:'O caderno de papel virou uma conta mensal por cliente com extrato e PIX, e a dona passou a saber quanto tira livre no fim do mês.',
+      feats:[
+        {i:'cart',t:'Conta mensal por cliente',d:'extrato por pedido e fechamento com PIX'},
+        {i:'chart',t:'Lucro real',d:'custo por doce, margem e lucro líquido do mês'},
+        {i:'robot',t:'IA de gestão',d:'diagnóstico do que vende e assistente conversacional'},
+        {i:'wifi',t:'WhatsApp',d:'cobrança e avisos automáticos via Evolution API'}
+      ],
+      stack:['Python','FastAPI','SQLite','JavaScript','Evolution API','LLM','Nginx'],
+      links:[]
+    },
+    {
+      id:'trilhasign', cat:'web', title:'TrilhaSign', company:'Produto próprio',
+      tag:'Assinatura eletrônica', year:'2026', metric:'LGPD · validade jurídica',
+      cover:{ type:'designed', kind:'terminal', icon:'lock', inner:
+        '<div class="cvi cvi--term"><div class="cvi__bar"><i></i><i></i><i></i><span>trilhasign · contrato.pdf</span></div>'+
+        '<div class="cvi__body"><span class="tgreen">✓</span> signatário verificado (CPF + foto)<br>'+
+        '<span class="tgray">hash</span> SHA-256 · <span class="tgray">PIN</span> AES-256-GCM<br>'+
+        '<span class="tgreen">✓</span> trilha de auditoria encadeada</div></div>' },
+      sub:['Sistemas Web','Produto próprio','Segurança'],
+      tagline:'Assinatura eletrônica avançada de PDFs, com trilha de auditoria e dados pessoais criptografados.',
+      problem:'Empresas pequenas precisam assinar contratos com validade jurídica sem depender de plataformas caras, e sem expor CPF, fotos e documentos dos signatários.',
+      solution:'Uma plataforma de assinatura eletrônica avançada (Lei 14.063/2020): qualificação do signatário com CPF validado e foto, certificado X.509, PIN protegido por PBKDF2 + AES-256-GCM e hash SHA-256 que detecta qualquer alteração no documento. Os dados pessoais ficam criptografados em repouso, com busca por índice cego (HMAC) e remoção de EXIF/GPS das fotos.',
+      result:'Cada documento assinado carrega a prova de quem assinou, quando e que nada mudou depois, numa trilha de auditoria encadeada por hash.',
+      feats:[
+        {i:'shield',t:'Validade jurídica',d:'assinatura eletrônica avançada (Lei 14.063/2020)'},
+        {i:'lock',t:'Criptografia LGPD',d:'dados em repouso cifrados e índice cego'},
+        {i:'key',t:'Certificado X.509',d:'RSA-2048 por signatário, PIN com PBKDF2'},
+        {i:'doc',t:'Integridade do PDF',d:'hash SHA-256 e trilha de auditoria encadeada'}
+      ],
+      stack:['Python','FastAPI','cryptography (AES-GCM, RSA, HMAC)','pypdf','ReportLab','SQLite'],
       links:[]
     },
     {
@@ -539,14 +583,14 @@
     $('#gridEmpty').hidden = shown > 0;
   }
 
-  /* ---------- hero feature (GPS Vista) ---------- */
+  /* ---------- hero feature (GPS Flow) ---------- */
   (function () {
     var g = P[0];
-    var wrap = el('<div class="card" data-id="gpsvista"><div class="card__cover">' + carouselHTML(g.cover.shots, true) + '</div>' +
-      '<div class="feat-tag"><span class="em">GV</span><span><b>GPS Vista — em produção nacional</b><span>Grupo GPS · clique para ver a ficha completa</span></span></div></div>');
+    var wrap = el('<div class="card" data-id="gpsflow"><div class="card__cover">' + carouselHTML(g.cover.shots, true) + '</div>' +
+      '<div class="feat-tag"><span class="em em--logo"><img src="assets/img/gpsflow-mark.png" alt="Logo do GPS Flow" width="38" height="38"></span><span><b>GPS Flow — em produção nacional</b><span>Grupo GPS · clique para ver a ficha completa</span></span></div></div>');
     var host = $('#heroFeature'); host.appendChild(wrap);
     initCarousel($('.cel', wrap), g.cover.shots.length, true);
-    wrap.addEventListener('click', function () { openModal('gpsvista'); });
+    wrap.addEventListener('click', function () { openModal('gpsflow'); });
   })();
 
   /* ---------- MODAL (listing detail) ---------- */
