@@ -42,5 +42,5 @@ Nenhum dado sensível (CPF, credenciais, dados pessoais de terceiros) é exibido
 
 - E-mail: daniel.aual08@gmail.com
 - WhatsApp: (62) 99515-0112
-- LinkedIn: https://www.linkedin.com/in/vitrolealves/
+- LinkedIn: https://www.linkedin.com/in/vitrolesalves/
 - GitHub: https://github.com/Vitrolesalves
